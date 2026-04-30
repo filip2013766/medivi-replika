@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Medivi - Pčelinji proizvodi i lekovito bilje</title>
+    <meta name="description" content="Statička replika Medivi prodavnice pčelinjih proizvoda i lekovitog bilja.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="topline"></div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container header-row">
+        <a class="brand" href="#home" aria-label="Medivi home">
+          <img src="https://medivi.rs/wp-content/uploads/2024/09/logo-copy.png" alt="Medivi">
+        </a>
+
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Otvori meni" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="primary-nav" id="primaryNav" aria-label="Glavna navigacija">
+          <a href="#home">Home</a>
+          <div class="menu-item has-mega">
+            <a href="#shop">Proizvodi</a>
+            <div class="mega-menu" aria-label="Proizvodi">
+              <div class="mega-grid" id="megaMenu"></div>
+            </div>
+          </div>
+          <div class="menu-item has-menu">
+            <a href="#bees">Medivi</a>
+            <div class="dropdown-menu">
+              <a href="#bees">Nešto o pčelama</a>
+              <a href="#nature">Priroda i zdravlje</a>
+              <a href="#locations">Naša prodajna mesta</a>
+              <a href="#about">O nama</a>
+              <a href="#blog">Blog</a>
+              <a href="#gallery">Galerija</a>
+            </div>
+          </div>
+          <a href="#contact">Kontakt</a>
+          <a href="#account">Moj nalog</a>
+          <div class="menu-item has-menu lang">
+            <a href="#home">Srpski</a>
+            <div class="dropdown-menu small">
+              <a href="#home">English</a>
+            </div>
+          </div>
+        </nav>
+
+        <div class="header-tools">
+          <button type="button" class="icon-btn" id="searchOpen" aria-label="Pretraga">
+            <span>⌕</span>
+          </button>
+          <button type="button" class="cart-btn" id="cartOpen" data-cart-open aria-label="Korpa">
+            <span class="cart-icon" aria-hidden="true"></span>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app" tabindex="-1"></main>
+
+    <footer class="site-footer">
+      <div class="container partner-strip" id="partnerStrip"></div>
+      <div class="footer-main">
+        <div class="container footer-grid">
+          <section>
+            <h3>Kontakt Informacije</h3>
+            <ul class="footer-list">
+              <li>Beograd, Srbija</li>
+              <li><a href="mailto:office@medivi.rs">office@medivi.rs</a></li>
+              <li>+381 065 374 2004</li>
+            </ul>
+            <div class="socials">
+              <a href="#" aria-label="Facebook">f</a>
+              <a href="#" aria-label="Twitter">x</a>
+              <a href="#" aria-label="Instagram">◎</a>
+            </div>
+          </section>
+          <section>
+            <h3>O nama</h3>
+            <ul class="footer-list">
+              <li><a href="#about">O nama</a></li>
+              <li><a href="#blog">Blog</a></li>
+              <li><a href="#bees">Nešto o pčelama</a></li>
+              <li><a href="#locations">Naša prodajna mesta</a></li>
+              <li><a href="#account">Moj nalog</a></li>
+            </ul>
+          </section>
+          <section>
+            <h3>Novosti</h3>
+            <div class="mini-posts" id="footerPosts"></div>
+          </section>
+          <section>
+            <h3>Newsletter prijava</h3>
+            <form class="newsletter">
+              <label for="newsletterEmail">Email</label>
+              <div class="newsletter-row">
+                <input id="newsletterEmail" type="email" placeholder="Email">
+                <button type="submit">→</button>
+              </div>
+              <p>* Ne brinite, mi ne šaljemo neželjenu poštu</p>
+            </form>
+          </section>
+        </div>
+      </div>
+      <div class="copyright">© Copyright 2026 Daf Braun, All Rights Reserved.</div>
+    </footer>
+
+    <div class="modal" id="searchModal" aria-hidden="true">
+      <div class="modal-panel search-panel" role="dialog" aria-modal="true" aria-label="Pretraga">
+        <button class="modal-close" data-close-modal aria-label="Zatvori">×</button>
+        <label for="siteSearch">Search for:</label>
+        <input id="siteSearch" type="search" placeholder="Pretraga proizvoda i tekstova">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+
+    <div class="modal" id="loginModal" aria-hidden="true">
+      <div class="modal-panel login-panel" role="dialog" aria-modal="true" aria-label="Prijava">
+        <button class="modal-close" data-close-modal aria-label="Zatvori">×</button>
+        <h2>Sign in Or Register</h2>
+        <div class="login-grid">
+          <form class="account-box">
+            <label>Username</label>
+            <input type="text">
+            <label>Password</label>
+            <input type="password">
+            <button type="submit" class="btn dark">Sign in</button>
+            <a href="#">Forgot your password?</a>
+          </form>
+          <div class="account-box">
+            <h3>NEW HERE?</h3>
+            <p>Registration is free and easy!</p>
+            <ul>
+              <li>Faster checkout</li>
+              <li>Save multiple shipping addresses</li>
+              <li>View and track orders and more</li>
+            </ul>
+            <a class="btn yellow" href="#account">Create an account</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+      <button class="cart-backdrop" type="button" data-cart-close aria-label="Zatvori korpu"></button>
+      <aside class="cart-panel" aria-label="Korpa">
+        <div class="cart-panel-head">
+          <h2>Korpa</h2>
+          <button class="modal-close" type="button" data-cart-close aria-label="Zatvori">×</button>
+        </div>
+        <div id="miniCartItems"></div>
+        <div class="mini-cart-totals" id="miniCartTotals"></div>
+        <div class="mini-cart-actions">
+          <a class="btn ghost" href="#cart" data-cart-close>Vidi korpu</a>
+          <a class="btn yellow" href="#cart" data-cart-close>Nastavi</a>
+        </div>
+      </aside>
+    </div>
+
+    <button class="to-top" id="toTop" aria-label="Na vrh">⌃</button>
+    <script src="script.js"></script>
+  </body>
+</html>
